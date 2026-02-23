@@ -1,0 +1,151 @@
+{% extends 'autoschool/base.html' %}
+
+{% block title %}Biz haqimizda — Linux Auto School{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-page {
+        padding: 60px 24px 80px;
+    }
+
+    .about-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .about-header h1 {
+        font-family: 'Unbounded', cursive;
+        font-size: 42px;
+        font-weight: 900;
+        margin-bottom: 16px;
+    }
+
+    .about-header h1 span {
+        background: linear-gradient(135deg, var(--accent), #FF8C00);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .about-header p {
+        color: var(--text-muted);
+        font-size: 17px;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.7;
+    }
+
+    .about-grid {
+        max-width: 900px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+
+    .about-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 36px;
+        transition: all 0.4s ease;
+    }
+
+    .about-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+
+    .about-card .icon {
+        font-size: 36px;
+        margin-bottom: 16px;
+    }
+
+    .about-card h3 {
+        font-family: 'Unbounded', cursive;
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+
+    .about-card p {
+        color: var(--text-muted);
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .about-card.full {
+        grid-column: 1 / -1;
+        text-align: center;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 36px;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        background: linear-gradient(135deg, var(--accent), #FF8C00);
+        color: var(--primary);
+        box-shadow: 0 8px 32px var(--accent-glow);
+        margin-top: 24px;
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+    }
+
+    @media (max-width: 768px) {
+        .about-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="about-page">
+    <div class="container">
+        <div class="about-header">
+            <h1>Biz <span>haqimizda</span></h1>
+            <p>
+                Linux Auto School — Farg'ona shahridagi zamonaviy avtomaktab.
+                Biz sizga professional haydovchi bo'lishingiz uchun barcha sharoitlarni yaratamiz.
+            </p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="icon">🎯</div>
+                <h3>Bizning maqsadimiz</h3>
+                <p>Har bir o'quvchimiz birinchi urinishda imtihondan muvaffaqiyatli o'tishi va xavfsiz haydovchi bo'lishi — bizning asosiy maqsadimiz.</p>
+            </div>
+            <div class="about-card">
+                <div class="icon">📖</div>
+                <h3>O'quv dasturi</h3>
+                <p>Zamonaviy o'quv dasturi: yo'l harakati qoidalari, texnik bilimlar, birinchi tibbiy yordam va ko'p soatlik amaliy mashg'ulotlar.</p>
+            </div>
+            <div class="about-card">
+                <div class="icon">🏆</div>
+                <h3>Tajribamiz</h3>
+                <p>Ko'p yillik tajriba, 500 dan ortiq muvaffaqiyatli bitiruvchilar va Farg'ona bo'ylab eng yuqori imtihon topshirish ko'rsatkichi.</p>
+            </div>
+            <div class="about-card">
+                <div class="icon">🤝</div>
+                <h3>Yondashuvimiz</h3>
+                <p>Har bir o'quvchiga individual yondashuv. Qo'rqmasdan savollar bering — biz doimo yordam berishga tayyormiz.</p>
+            </div>
+            <div class="about-card full">
+                <div class="icon">🚗</div>
+                <h3>Bugun boshlang!</h3>
+                <p>Haydovchilik guvohnomasi olish — bu erkinlik va yangi imkoniyatlar. Hoziroq ro'yxatdan o'ting!</p>
+                <a href="{% url 'register' %}" class="btn">📝 Ro'yxatdan o'tish</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

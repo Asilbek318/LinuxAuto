@@ -1,0 +1,310 @@
+{% extends 'autoschool/base.html' %}
+
+{% block title %}Ro'yxatdan o'tish — Linux Auto School{% endblock %}
+
+{% block extra_css %}
+<style>
+    .register-page {
+        padding: 60px 24px 80px;
+    }
+
+    .register-container {
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    .register-header {
+        text-align: center;
+        margin-bottom: 48px;
+    }
+
+    .register-header h1 {
+        font-family: 'Unbounded', cursive;
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .register-header h1 span {
+        background: linear-gradient(135deg, var(--accent), #FF8C00);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .register-header p {
+        color: var(--text-muted);
+        font-size: 16px;
+    }
+
+    /* ========== FORM ========== */
+    .register-form {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 48px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .register-form::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent), #FF8C00, var(--accent));
+        background-size: 200% 100%;
+        animation: shimmer 3s ease infinite;
+    }
+
+    @keyframes shimmer {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 24px;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--text);
+        margin-bottom: 8px;
+        letter-spacing: 0.3px;
+    }
+
+    .form-group label .required {
+        color: var(--accent);
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 14px 18px;
+        background: var(--primary);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        font-size: 15px;
+        font-family: 'Nunito', sans-serif;
+        transition: all 0.3s ease;
+        outline: none;
+    }
+
+    .form-input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px var(--accent-glow);
+    }
+
+    .form-input::placeholder {
+        color: var(--text-muted);
+        opacity: 0.6;
+    }
+
+    select.form-input {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='%238899AA' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        padding-right: 40px;
+    }
+
+    select.form-input option {
+        background: var(--primary);
+        color: var(--text);
+    }
+
+    textarea.form-input {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    /* ========== SUBMIT BUTTON ========== */
+    .submit-btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, var(--accent), #FF8C00);
+        color: var(--primary);
+        border: none;
+        border-radius: 14px;
+        font-size: 17px;
+        font-weight: 800;
+        font-family: 'Unbounded', cursive;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 32px var(--accent-glow);
+        letter-spacing: 0.5px;
+        margin-top: 8px;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 40px rgba(247, 179, 43, 0.5);
+    }
+
+    .submit-btn:active {
+        transform: translateY(0);
+    }
+
+    /* ========== ERRORS ========== */
+    .errorlist {
+        list-style: none;
+        padding: 0;
+        margin: 6px 0 0;
+    }
+
+    .errorlist li {
+        color: var(--danger);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    /* ========== MESSAGES ========== */
+    .alert {
+        padding: 16px 20px;
+        border-radius: var(--radius-sm);
+        margin-bottom: 24px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .alert-success {
+        background: rgba(46, 204, 113, 0.1);
+        border: 1px solid rgba(46, 204, 113, 0.3);
+        color: var(--success);
+    }
+
+    .alert-error {
+        background: rgba(231, 76, 60, 0.1);
+        border: 1px solid rgba(231, 76, 60, 0.3);
+        color: var(--danger);
+    }
+
+    /* ========== INFO NOTE ========== */
+    .form-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        background: rgba(247, 179, 43, 0.06);
+        border: 1px solid rgba(247, 179, 43, 0.15);
+        border-radius: var(--radius-sm);
+        padding: 16px 20px;
+        margin-bottom: 28px;
+        font-size: 14px;
+        color: var(--text-muted);
+        line-height: 1.6;
+    }
+
+    .form-note-icon {
+        font-size: 20px;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 640px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .register-form {
+            padding: 32px 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="register-page">
+    <div class="register-container">
+        <div class="register-header">
+            <h1>📝 <span>Ro'yxatdan</span> o'tish</h1>
+            <p>Ma'lumotlaringizni to'ldiring, biz siz bilan tez orada bog'lanamiz</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="register-form" novalidate>
+            {% csrf_token %}
+
+            <div class="form-note">
+                <span class="form-note-icon">ℹ️</span>
+                <span>Barcha maydonlarni to'ldiring. Ma'lumotlaringiz maxfiy saqlanadi va faqat siz bilan bog'lanish uchun ishlatiladi.</span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Ismingiz <span class="required">*</span></label>
+                    {{ form.first_name }}
+                    {{ form.first_name.errors }}
+                </div>
+                <div class="form-group">
+                    <label>Familiyangiz <span class="required">*</span></label>
+                    {{ form.last_name }}
+                    {{ form.last_name.errors }}
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Yoshingiz <span class="required">*</span></label>
+                    {{ form.age }}
+                    {{ form.age.errors }}
+                </div>
+                <div class="form-group">
+                    <label>Telefon raqam <span class="required">*</span></label>
+                    {{ form.phone }}
+                    {{ form.phone.errors }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Oldin necha oy o'qigansiz?</label>
+                {{ form.previous_months }}
+                {{ form.previous_months.errors }}
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Prava olish maqsadingiz <span class="required">*</span></label>
+                    {{ form.purpose }}
+                    {{ form.purpose.errors }}
+                </div>
+                <div class="form-group">
+                    <label>Bo'sh vaqtingiz <span class="required">*</span></label>
+                    {{ form.free_time }}
+                    {{ form.free_time.errors }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Qo'shimcha xabar</label>
+                {{ form.message }}
+                {{ form.message.errors }}
+            </div>
+
+            <button type="submit" class="submit-btn">
+                🚗 RO'YXATDAN O'TISH
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends 'autoschool/base.html' %}
+
+{% block title %}Aloqa — Linux Auto School{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-page {
+        padding: 60px 24px 80px;
+    }
+
+    .contact-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .contact-header h1 {
+        font-family: 'Unbounded', cursive;
+        font-size: 42px;
+        font-weight: 900;
+        margin-bottom: 16px;
+    }
+
+    .contact-header h1 span {
+        background: linear-gradient(135deg, var(--accent), #FF8C00);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .contact-header p {
+        color: var(--text-muted);
+        font-size: 17px;
+    }
+
+    .contact-grid {
+        max-width: 800px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .contact-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 36px;
+        text-align: center;
+        transition: all 0.4s ease;
+    }
+
+    .contact-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+
+    .contact-card .icon {
+        font-size: 40px;
+        margin-bottom: 16px;
+    }
+
+    .contact-card h3 {
+        font-family: 'Unbounded', cursive;
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    .contact-card p {
+        color: var(--text-muted);
+        font-size: 15px;
+    }
+
+    .contact-card a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 16px;
+        display: inline-block;
+        margin-top: 8px;
+        transition: color 0.3s;
+    }
+
+    .contact-card a:hover {
+        color: var(--accent-hover);
+    }
+
+    @media (max-width: 640px) {
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="contact-page">
+    <div class="container">
+        <div class="contact-header">
+            <h1>Biz bilan <span>bog'laning</span></h1>
+            <p>Savollaringiz bormi? Biz doimo aloqadamiz!</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="icon">📞</div>
+                <h3>Telefon</h3>
+                <p>Ish vaqtida qo'ng'iroq qiling</p>
+                <a href="tel:+998901234567">+998 90 123 45 67</a>
+            </div>
+            <div class="contact-card">
+                <div class="icon">💬</div>
+                <h3>Telegram</h3>
+                <p>Bot orqali yozing</p>
+                <a href="https://t.me/LinuxAutoSchool_bot" target="_blank">@LinuxAutoSchool_bot</a>
+            </div>
+            <div class="contact-card">
+                <div class="icon">📍</div>
+                <h3>Manzil</h3>
+                <p>Farg'ona shahri</p>
+                <a>Ko'cha nomi, uy raqami</a>
+            </div>
+            <div class="contact-card">
+                <div class="icon">🕐</div>
+                <h3>Ish vaqti</h3>
+                <p>Dushanba — Shanba</p>
+                <a>08:00 — 20:00</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
